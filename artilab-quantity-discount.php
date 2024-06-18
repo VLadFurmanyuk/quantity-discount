@@ -33,7 +33,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
     if ( have_rows('arti_product_discount', $product_id) ) {
         while ( have_rows('arti_product_discount', $product_id) ) {
             the_row();
-            $discount = get_sub_field('discount');
+            $discount = get_sub_field('discount') ?? 0;
         }
     }
     return $discount;
@@ -42,7 +42,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
   // Function to calculate minimum price after applying discount
   function get_min_price_with_discount( $product ) {
     $product_id = $product->get_id();
-    $max_price = $product->get_regular_price();
+    $max_price = $product->get_regular_price() ?? 0;
     $discount = get_last_discount_row( $product_id );
 
     // Check if the product is variable
@@ -50,11 +50,11 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
         $available_variations = $product->get_available_variations();
         if ( ! empty( $available_variations ) ) {
             $first_variation = $available_variations[0];
-            $max_price = $first_variation['display_regular_price'];
+            $max_price = $first_variation['display_regular_price'] ;
         }
     }
-
-    $min_price = floatval($max_price) - $discount;
+    
+    $min_price = (float)$max_price - (float)$discount;
     return array( 'min_price' => $min_price, 'max_price' => $max_price );
   }
 
@@ -156,7 +156,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
   </div>
   <div class="col">
     <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
-    <p><a href="#">Lieferzeit: 1-4 Werktage</a></p>
+    <p><a href="#" class="button--popup" data-target="delivery-time">Lieferzeit: 1-4 Werktage</a></p>
   </div>
 </div>
 <?php
@@ -180,7 +180,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
   </div>
   <div class="col">
     <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
-    <p><a href="#">Lieferzeit: 1-4 Werktage</a></p>
+    <p><a href="#" class="button--popup" data-target="delivery-time">Lieferzeit: 1-4 Werktage</a></p>
   </div>
 </div>
 <?php
