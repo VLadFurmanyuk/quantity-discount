@@ -11,9 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define path and URL to the ACF plugin.
-define( 'MY_ACF_PATH', plugin_dir_path( __FILE__ ) . '/includes/acf/' );
-define( 'MY_ACF_URL', plugin_dir_path( __FILE__ ) . '/includes/acf/' );
-define( 'MY_ACF_FIELDS', plugin_dir_path( __FILE__ ) . '/includes/acf-fields/' );
+// define( 'MY_ACF_PATH', plugin_dir_path( __FILE__ ) . '/includes/acf/' );
+// define( 'MY_ACF_URL', plugin_dir_path( __FILE__ ) . '/includes/acf/' );
+// define( 'MY_ACF_FIELDS', plugin_dir_path( __FILE__ ) . '/includes/acf-fields/' );
+
+define( 'ARTILAB_DISCOUNT_PLUGIN', __FILE__ );
+define( 'ARTILAB_DISCOUNT_PLUGIN_DIR', untrailingslashit( dirname( ARTILAB_DISCOUNT_PLUGIN ) ) );
+require_once ARTILAB_DISCOUNT_PLUGIN_DIR . '/inc/functions.php';
 
 // Check if WooCommerce is active
 if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
