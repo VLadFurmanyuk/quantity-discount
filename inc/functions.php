@@ -41,3 +41,24 @@ function artilab_get_product_category_ids() {
   }
   return [];
 }
+
+
+function artilab_get_template_part( $slug, $name = null ) {
+    // Виконуємо перевірку, чи файл шаблону знаходиться в темі
+    $template = '';
+    if ( $name ) {
+        $template = locate_template( array( "{$slug}-{$name}.php", "{$slug}.php" ) );
+    }
+
+    // Якщо файл не знайдено в темі, підключаємо файл з плагіна
+    if ( ! $template && $name && file_exists( ARTILAB_PATH_TEMPLATE  . "{$slug}-{$name}.php" ) ) {
+        $template = ARTILAB_PATH_TEMPLATE . "{$slug}-{$name}.php";
+    } elseif ( ! $template && file_exists( ARTILAB_PATH_TEMPLATE  . "{$slug}.php" ) ) {
+        $template = ARTILAB_PATH_TEMPLATE. "{$slug}.php";
+    }
+
+    // Підключаємо файл шаблону
+    if ( $template ) {
+        load_template( $template, false );
+    }
+}

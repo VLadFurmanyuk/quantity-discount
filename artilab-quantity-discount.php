@@ -14,10 +14,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'MY_ACF_PATH', plugin_dir_path( __FILE__ ) . '/includes/acf/' );
 // define( 'MY_ACF_URL', plugin_dir_path( __FILE__ ) . '/includes/acf/' );
 // define( 'MY_ACF_FIELDS', plugin_dir_path( __FILE__ ) . '/includes/acf-fields/' );
+define( 'ARTILAB_PATH_TEMPLATE', plugin_dir_path( __FILE__ ) . '/parts/' );
 
 define( 'ARTILAB_DISCOUNT_PLUGIN', __FILE__ );
 define( 'ARTILAB_DISCOUNT_PLUGIN_DIR', untrailingslashit( dirname( ARTILAB_DISCOUNT_PLUGIN ) ) );
 require_once ARTILAB_DISCOUNT_PLUGIN_DIR . '/inc/functions.php';
+
+function artilab_delivery_time_popup_template() {
+  artilab_get_template_part( 'delivery-time' );
+}
+add_action( 'wp_footer', 'artilab_delivery_time_popup_template' );
 
 // Check if WooCommerce is active
 if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
