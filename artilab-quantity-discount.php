@@ -26,7 +26,6 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
     remove_action( 'woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_price', 10 );
   }
 
-
   // Function to get the last discount row from ACF repeater field
   function get_last_discount_row( $product_id ) {
     $discount = 0;
@@ -64,6 +63,11 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
         return;
     }
 
+    // Check if the discount has already been applied to avoid double application
+    if ( did_action('woocommerce_before_calculate_totals') >= 2 ) {
+        return;
+    }
+
     $cart = WC()->cart;
     foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
         $product_id = $cart_item['product_id'];
@@ -98,7 +102,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
         }
     }
   }
-  add_action( 'woocommerce_before_calculate_totals', 'arti_apply_custom_discounts' );
+  add_action( 'woocommerce_before_calculate_totals', 'arti_apply_custom_discounts', 99 );
 
   // Display discount table list on the single product page
   add_action( 'woocommerce_single_product_summary', 'arti_discount_table_list', 7 );
@@ -156,7 +160,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
   </div>
   <div class="col">
     <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
-    <p><a href="#" class="button--popup" data-target="delivery-time">Lieferzeit: 1-4 Werktage</a></p>
+    <p><a href="#" class="button--popup" data-target="delivery-time">Einzelheiten</a></p>
   </div>
 </div>
 <?php
@@ -180,7 +184,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
   </div>
   <div class="col">
     <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
-    <p><a href="#" class="button--popup" data-target="delivery-time">Lieferzeit: 1-4 Werktage</a></p>
+    <p><a href="#" class="button--popup" data-target="delivery-time">Einzelheiten</a></p>
   </div>
 </div>
 <?php
