@@ -1,7 +1,8 @@
 <?php 
-$product_cat = artilab_get_product_category_ids();
-print_r($product_cat[0]);
-if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat[0]) ) : ?>
+$product_cats = artilab_get_product_category_ids();
+$product_cat = $product_cats ? $product_cats[0] : '';
+if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat) && is_product() ) : 
+?>
 <div class="popup" id="delivery-time">
   <div class="popup_window">
     <div class="popup_close"></div>
