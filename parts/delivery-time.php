@@ -1,6 +1,7 @@
 <?php 
 $product_cats = artilab_get_product_category_ids();
 $product_cat = $product_cats ? $product_cats[0] : '';
+
 if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat) && is_product() ) : 
 ?>
 <div class="popup" id="delivery-time">
@@ -15,7 +16,7 @@ if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat) && is_p
     <div class="popup_sub-title">Einseitig bedruckte Wahlumschläge</div>
 
     <ul class="popup_info-list">
-      <?php while( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat[0]) ) : the_row(); ?>
+      <?php while( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat ) ) : the_row(); ?>
 
       <li>
         <div class="title"><?php the_sub_field('title'); ?></div>

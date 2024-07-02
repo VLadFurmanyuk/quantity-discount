@@ -150,6 +150,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
   </div>
   <a href="<?= esc_url( get_the_permalink() ) ?>" class="button button--yellow"><span>Details</span></a>
 </div>
+<div class="product-card_foot">(zzgl. 19 % MwSt. zzgl. Versandkosten) / Lieferzeit: 1-4 Werktage</div>
 <?php
   }
 
@@ -157,11 +158,15 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
   add_action( 'woocommerce_before_add_to_cart_button', 'wahlumschlaege_single_product_price', 5 );
   function wahlumschlaege_single_product_price() {
     global $product;
-    if ( $product->is_type( 'simple' ) ) {
-      $prices = get_min_price_with_discount( $product );
-      $min_price = $prices['min_price'];
-      $max_price = $prices['max_price'];
-      ?>
+    $product_cats = artilab_get_product_category_ids();
+    $product_cat = $product_cats ? $product_cats[0] : '';
+
+
+      if ( $product->is_type( 'simple' ) ) {
+        $prices = get_min_price_with_discount( $product );
+        $min_price = $prices['min_price'];
+        $max_price = $prices['max_price'];
+        ?>
 <div class="price-main">Ab <?= $min_price ?> EUR</div>
 <div class="s-product_about__inner">
   <div class="col">
@@ -169,18 +174,22 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
     <p>zzgl. 19 % MwSt. zzgl. Versandkosten</p>
   </div>
   <div class="col">
+    <?php if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat)  ) { ?>
     <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
-    <p><a href="#" class="button--popup" data-target="delivery-time">Einzelheiten</a></p>
+    <p><span class="button--popup" data-target="delivery-time">Einzelheiten</span></p>
+    <?php } ?>
   </div>
 </div>
 <?php
-    }
+      }
   }
 
   // Display price on the single product page for variable products
   add_action( 'woocommerce_before_variations_form', 'wahlumschlaege_single_product_variation_price', 5 );
   function wahlumschlaege_single_product_variation_price() {
     global $product;
+    $product_cats = artilab_get_product_category_ids();
+    $product_cat = $product_cats ? $product_cats[0] : '';
     if ( $product->is_type('variable') ) {
       $prices = get_min_price_with_discount( $product );
       $min_price = $prices['min_price'];
@@ -193,8 +202,12 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
     <p>zzgl. 19 % MwSt. zzgl. Versandkosten</p>
   </div>
   <div class="col">
+    <?php if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat)  ) { ?>
     <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
-    <p><a href="#" class="button--popup" data-target="delivery-time">Einzelheiten</a></p>
+    <p>
+      <sapn class="button--popup" data-target="delivery-time">Einzelheiten</sapn>
+    </p>
+    <?php } ?>
   </div>
 </div>
 <?php
