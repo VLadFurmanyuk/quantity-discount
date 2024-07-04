@@ -205,7 +205,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
     <?php if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat)  ) { ?>
     <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
     <p>
-      <sapn class="button--popup" data-target="delivery-time">Einzelheiten</sapn>
+      <span class="button--popup" data-target="delivery-time">Einzelheiten</span>
     </p>
     <?php } ?>
   </div>
@@ -224,3 +224,11 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
 <?php
   }
 }
+
+add_action( 'woocommerce_after_add_to_cart_button', 'wahlumschlaege_single_product_delivery_popup_btn', 30 );
+function wahlumschlaege_single_product_delivery_popup_btn(){ ?>
+<div class="s-product_about__inner mob">
+  <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
+  <p><span class="button--popup" data-target="delivery-time">Einzelheiten</span></p>
+</div>
+<?php }
