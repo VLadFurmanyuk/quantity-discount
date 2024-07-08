@@ -140,17 +140,21 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
     $prices = get_min_price_with_discount( $product );
     $min_price = $prices['min_price'];
     $max_price = $prices['max_price'];
+    $product_cats = artilab_get_product_category_ids();
+    $product_cat = $product_cats ? $product_cats[0] : '';
     ?>
 <div class="product-card_inner">
   <div class="product-card_price">
-    <div class="product-card_price__main">Ab <?= $min_price ?> EUR</div>
+    <div class="product-card_price__main">Ab <?= wc_price( $min_price ) ?></div>
     <?php if ( $max_price != $min_price ) { ?>
-    <div class="product-card_price__unit">Stückpreis <?= $max_price ?> EUR</div>
+    <div class="product-card_price__unit">Stückpreis <?= wc_price( $max_price ) ?></div>
     <?php } ?>
   </div>
   <a href="<?= esc_url( get_the_permalink() ) ?>" class="button button--yellow"><span>Details</span></a>
 </div>
-<div class="product-card_foot">(zzgl. 19 % MwSt. zzgl. Versandkosten) / Lieferzeit: 1-4 Werktage</div>
+<div class="product-card_foot">(zzgl. 19 % MwSt. zzgl. Versandkosten)
+  <?= get_field( 'delivery_time_preview', 'product_cat_' . $product_cat ) ? ' / Lieferzeit: ' . get_field( 'delivery_time_preview', 'product_cat_' . $product_cat ) : '' ?>
+</div>
 <?php
   }
 
@@ -167,15 +171,15 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
         $min_price = $prices['min_price'];
         $max_price = $prices['max_price'];
         ?>
-<div class="price-main">Ab <?= $min_price ?> EUR</div>
+<div class="price-main">Ab <?= wc_price( $min_price ) ?></div>
 <div class="s-product_about__inner">
   <div class="col">
-    <div class="price-unit col-title">Stückpreis <?= $max_price ?> EUR</div>
+    <div class="price-unit col-title">Stückpreis <?= wc_price( $max_price ) ?></div>
     <p>zzgl. 19 % MwSt. zzgl. Versandkosten</p>
   </div>
   <div class="col">
+    <?= get_field( 'delivery_time_preview', 'product_cat_' . $product_cat ) ? '<div class="price-unit col-title">Lieferzeit: ' . get_field( 'delivery_time_preview', 'product_cat_' . $product_cat ) . '</div>' : '' ?>
     <?php if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat)  ) { ?>
-    <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
     <p><span class="button--popup" data-target="delivery-time">Einzelheiten</span></p>
     <?php } ?>
   </div>
@@ -195,15 +199,15 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
       $min_price = $prices['min_price'];
       $max_price = $prices['max_price'];
       ?>
-<div class="price-main">Ab <?= $min_price ?> EUR</div>
+<div class="price-main">Ab <?= wc_price( $min_price ) ?></div>
 <div class="s-product_about__inner">
   <div class="col">
-    <div class="price-unit col-title">Stückpreis <?= $max_price ?> EUR</div>
+    <div class="price-unit col-title">Stückpreis <?= wc_price( $max_price ) ?></div>
     <p>zzgl. 19 % MwSt. zzgl. Versandkosten</p>
   </div>
   <div class="col">
-    <?php if ( have_rows('delivery_time_сategory', 'product_cat_' . $product_cat)  ) { ?>
-    <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
+    <?= get_field( 'delivery_time_preview', 'product_cat_' . $product_cat ) ? '<div class="price-unit col-title">Lieferzeit: ' . get_field( 'delivery_time_preview', 'product_cat_' . $product_cat ) . '</div>' : '' ?>
+    <?php if ( have_rows( 'delivery_time_сategory', 'product_cat_' . $product_cat ) ) { ?>
     <p>
       <span class="button--popup" data-target="delivery-time">Einzelheiten</span>
     </p>
@@ -226,9 +230,15 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
 }
 
 add_action( 'woocommerce_after_add_to_cart_button', 'wahlumschlaege_single_product_delivery_popup_btn', 30 );
-function wahlumschlaege_single_product_delivery_popup_btn(){ ?>
+function wahlumschlaege_single_product_delivery_popup_btn(){ 
+  $product_cats = artilab_get_product_category_ids();
+  $product_cat = $product_cats ? $product_cats[0] : '';
+  ?>
 <div class="s-product_about__inner mob">
-  <div class="price-unit col-title">Lieferzeit: 1-4 Werktage</div>
+
+  <?= get_field( 'delivery_time_preview', 'product_cat_' . $product_cat ) ? '<div class="price-unit col-title">Lieferzeit: ' . get_field( 'delivery_time_preview', 'product_cat_' . $product_cat ) . '</div>' : '' ?>
+  <?php if ( have_rows( 'delivery_time_сategory', 'product_cat_' . $product_cat ) ) { ?>
   <p><span class="button--popup" data-target="delivery-time">Einzelheiten</span></p>
+  <?php } ?>
 </div>
 <?php }
