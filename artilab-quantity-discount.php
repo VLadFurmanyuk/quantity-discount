@@ -2,7 +2,7 @@
 /*
 Plugin Name: Artilab Quantity Discount
 Description: Apply custom fixed discounts based on the quantity of products in WooCommerce.
-Version: 1.1
+Version: 1.2
 Author: Artilab
 */
 
@@ -20,6 +20,10 @@ define( 'ARTILAB_DISCOUNT_PLUGIN', __FILE__ );
 define( 'ARTILAB_DISCOUNT_PLUGIN_DIR', untrailingslashit( dirname( ARTILAB_DISCOUNT_PLUGIN ) ) );
 require_once ARTILAB_DISCOUNT_PLUGIN_DIR . '/inc/functions.php';
 require_once ARTILAB_DISCOUNT_PLUGIN_DIR . '/inc/product-options-price.php';
+require_once ARTILAB_DISCOUNT_PLUGIN_DIR . '/inc/enqueue-script-style.php';
+require_once ARTILAB_DISCOUNT_PLUGIN_DIR . '/inc/ajax/ajax-product.php';
+
+
 
 function artilab_delivery_time_popup_template() {
   artilab_get_template_part( 'delivery-time' );
