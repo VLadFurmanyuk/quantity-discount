@@ -80,7 +80,7 @@ function add_custom_fee_to_cart( $cart ) {
   }
   
   if ( $options_summ > 0 ) {
-      $cart->add_fee( __( 'Package price', 'postzustellungshuellen' ), $options_summ, true );
+      $cart->add_fee( __( 'Design Options Fee', 'your-text-domain' ), $options_summ, true );
   }
 }
 add_action( 'woocommerce_cart_calculate_fees', 'add_custom_fee_to_cart', 10, 1 );
